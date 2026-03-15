@@ -1,0 +1,21 @@
+INSPECTION REPORT - SITE: Building A, Floor 3
+Date: 2024-01-15
+Inspector: John Smith
+
+AREA: Electrical Panel Room
+Observation 1: Hot spot detected on Panel A main breaker. Temperature reading shows 85°C, which is significantly above ambient temperature of 22°C. This indicates potential loose connection or overload condition. Urgent attention required.
+
+Observation 2: Minor discoloration observed on Panel B. No temperature anomaly detected. Low priority cosmetic issue.
+
+AREA: HVAC System - Roof Level
+Observation 3: Thermal imaging reveals excessive heat around air handling unit connections. Temperature delta of 15°C above ambient detected. Possible refrigerant leak or electrical fault. High severity issue.
+
+Observation 4: Condensation observed on ductwork near Unit 2. Minor issue, likely due to insulation gap.
+
+AREA: Mechanical Room - Basement
+Observation 5: Water leak detected near pump assembly. Active dripping observed. This is a critical finding requiring immediate action.
+
+ADDITIONAL NOTES:
+- All electrical panels should be inspected quarterly
+- HVAC system maintenance overdue by 3 months
+- Water damage may have affected adjacent equipment

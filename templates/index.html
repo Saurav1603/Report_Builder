@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Builder – DDR Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4f;
+      --text: #e6edf3;
+      --muted: #8b9cb3;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --error: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 1rem 0;
+      color: var(--muted);
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .option-row:last-child { margin-bottom: 0; }
+    input[type="checkbox"] {
+      width: 1.125rem;
+      height: 1.125rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .option-row label { cursor: pointer; }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .upload-grid { grid-template-columns: 1fr; }
+    }
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-box:hover, .upload-box.dragover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.06);
+    }
+    .upload-box input[type="file"] {
+      display: none;
+    }
+    .upload-box label {
+      display: block;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .upload-box .name {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+    .upload-box .label-title {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.05s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .message {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .message.success {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+    .message.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .message a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Report Builder</h1>
+      <p class="subtitle">Generate a Detailed Diagnosis Report (DDR) from your Main DDR template, Sample Report, and Thermal Images PDFs.</p>
+    </header>
+
+    <div class="card">
+      <h2>Input source</h2>
+      <div class="option-row">
+        <input type="checkbox" id="use_project" name="use_project">
+        <label for="use_project">Use project folder files (<code>Main DDR.pdf</code>, <code>Sample Report.pdf</code>, <code>Thermal Images.pdf</code>)</label>
+      </div>
+    </div>
+
+    <div class="card" id="upload-card">
+      <h2>Or upload PDFs</h2>
+      <div class="upload-grid">
+        <div class="upload-box" data-for="ddr">
+          <label>
+            <span class="label-title">Main DDR</span><br>
+            <span>Click or drop PDF</span>
+            <input type="file" accept=".pdf" name="ddr_file" id="ddr_file">
+          </label>
+          <div class="name" id="ddr_name"></div>
+        </div>
+        <div class="upload-box" data-for="sample">
+          <label>
+            <span class="label-title">Sample Report</span><br>
+            <span>Click or drop PDF</span>
+            <input type="file" accept=".pdf" name="sample_file" id="sample_file">
+          </label>
+          <div class="name" id="sample_name"></div>
+        </div>
+        <div class="upload-box" data-for="thermal">
+          <label>
+            <span class="label-title">Thermal Images</span><br>
+            <span>Click or drop PDF</span>
+            <input type="file" accept=".pdf" name="thermal_file" id="thermal_file">
+          </label>
+          <div class="name" id="thermal_name"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="generate_btn">Generate report</button>
+    </div>
+
+    <div id="message" class="message hidden"></div>
+  </div>
+
+  <script>
+    const useProject = document.getElementById('use_project');
+    const ddrFile = document.getElementById('ddr_file');
+    const sampleFile = document.getElementById('sample_file');
+    const thermalFile = document.getElementById('thermal_file');
+    const ddrName = document.getElementById('ddr_name');
+    const sampleName = document.getElementById('sample_name');
+    const thermalName = document.getElementById('thermal_name');
+    const generateBtn = document.getElementById('generate_btn');
+    const messageEl = document.getElementById('message');
+
+    function showMessage(text, type, link) {
+      messageEl.textContent = '';
+      messageEl.className = 'message ' + type;
+      if (link) {
+        const a = document.createElement('a');
+        a.href = link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Download PDF';
+        messageEl.appendChild(document.createTextNode(text + ' '));
+        messageEl.appendChild(a);
+      } else {
+        messageEl.textContent = text;
+      }
+      messageEl.classList.remove('hidden');
+    }
+
+    function clearMessage() {
+      messageEl.classList.add('hidden');
+    }
+
+    function setFileName(input, nameEl) {
+      if (input.files && input.files[0]) {
+        nameEl.textContent = input.files[0].name;
+      } else {
+        nameEl.textContent = '';
+      }
+    }
+
+    ddrFile.addEventListener('change', () => setFileName(ddrFile, ddrName));
+    sampleFile.addEventListener('change', () => setFileName(sampleFile, sampleName));
+    thermalFile.addEventListener('change', () => setFileName(thermalFile, thermalName));
+
+    document.querySelectorAll('.upload-box').forEach(box => {
+      box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('dragover'); });
+      box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+      box.addEventListener('drop', (e) => {
+        e.preventDefault();
+        box.classList.remove('dragover');
+        const input = box.querySelector('input[type="file"]');
+        if (input && e.dataTransfer.files.length) {
+          input.files = e.dataTransfer.files;
+          const nameId = input.id.replace('_file', '') + '_name';
+          setFileName(input, document.getElementById(nameId));
+        }
+      });
+    });
+
+    generateBtn.addEventListener('click', async () => {
+      clearMessage();
+      const useProjectFiles = useProject.checked;
+
+      if (!useProjectFiles) {
+        if (!ddrFile.files?.length || !sampleFile.files?.length || !thermalFile.files?.length) {
+          showMessage('Please upload all three PDFs, or check "Use project folder files".', 'error');
+          return;
+        }
+      }
+
+      generateBtn.disabled = true;
+      const formData = new FormData();
+      formData.set('use_project_files', useProjectFiles ? 'true' : 'false');
+      if (!useProjectFiles) {
+        formData.append('ddr_file', ddrFile.files[0]);
+        formData.append('sample_file', sampleFile.files[0]);
+        formData.append('thermal_file', thermalFile.files[0]);
+      }
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          const downloadUrl = '/api/download/' + data.download_id;
+          showMessage('Report generated. ', 'success', downloadUrl);
+        } else {
+          showMessage(data.error || 'Generation failed.', 'error');
+        }
+      } catch (e) {
+        showMessage('Network error: ' + e.message, 'error');
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

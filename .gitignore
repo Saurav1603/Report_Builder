@@ -1,0 +1,41 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+.eggs/
+*.egg-info/
+*.egg
+
+# Dashboard runtime
+uploads/
+generated/
+
+# Generated reports (run build_report or dashboard to create)
+Final_Report*.pdf
+
+# Environment / secrets
+.env
+.env.local
+*.key
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build / test
+dist/
+build/
+*.manifest
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,7 @@
+Location,Temperature_C,Ambient_C,Delta_C,Anomaly,Severity
+Panel A Main Breaker,85,22,63,Yes,High
+Panel B,24,22,2,No,Low
+HVAC Unit 1 Connections,37,22,15,Yes,High
+HVAC Unit 2 Ductwork,23,22,1,No,Low
+Pump Assembly Area,22,22,0,No,Medium
+Electrical Room - General,25,22,3,No,Low
